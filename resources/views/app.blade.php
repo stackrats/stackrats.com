@@ -6,6 +6,8 @@
 
         {{-- Inline script to detect system dark mode preference and apply it immediately --}}
         <script>
+            document.documentElement.classList.add('js');
+
             (function() {
                 const appearance = '{{ $appearance ?? "system" }}';
 
@@ -30,13 +32,6 @@
             }
         </style>
 
-        @if ($page['component'] === 'Welcome')
-            <title inertia>Website and app development in New Zealand - {{ $page['props']['company']['name'] }}</title>
-            <meta inertia="description" name="description" content="{{ $page['props']['company']['description'] }}">
-        @else
-            <title inertia>{{ config('app.name', 'Laravel') }}</title>
-        @endif
-
         <x-favicon-meta />
 
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -44,9 +39,18 @@
 
         @vite(['resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])
         @inertiaHead
+
+        {{-- Inertia sets this when the page was rendered on the server. Without it, the homepage still needs its title, description and details. --}}
+        @php($serverRendered = ! empty($__inertiaSsrResponse))
+        @if ($page['component'] !== 'Welcome')
+            <title inertia>{{ config('app.name', 'Laravel') }}</title>
+        @elseif (! $serverRendered)
+            <title inertia>Website and app development in New Zealand - {{ $page['props']['company']['name'] }}</title>
+            <meta inertia="description" name="description" content="{{ $page['props']['company']['description'] }}">
+        @endif
     </head>
     <body class="font-sans antialiased">
-        @if ($page['component'] === 'Welcome')
+        @if ($page['component'] === 'Welcome' && ! $serverRendered)
             @php($company = $page['props']['company'])
             <noscript>
                 <main class="mx-auto max-w-xl space-y-4 px-6 py-16">

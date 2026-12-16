@@ -31,11 +31,29 @@ defineProps<{ dark: boolean }>();
     aspect-ratio: 5800 / 1696;
     position: relative;
 }
-.word :deep(.lottie-animation-container) {
+.word :deep(.lottie-animation-container),
+.word :deep(.logo-still) {
     position: absolute;
     inset: auto 0 0;
     height: auto;
     aspect-ratio: 5800 / 2160;
     pointer-events: none;
+}
+/* The still logo is drawn on the server and shown without JavaScript. */
+:global(.logo-still) {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+:global(.logo-still-dark),
+:global(.dark .logo-still-light) {
+    display: none;
+}
+:global(.dark .logo-still-dark) {
+    display: block;
+}
+/* With JavaScript, the animation draws the logo in instead. */
+:global(.js .logo-still) {
+    visibility: hidden;
 }
 </style>

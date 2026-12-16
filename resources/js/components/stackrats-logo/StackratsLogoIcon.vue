@@ -1,12 +1,19 @@
 <script lang="ts" setup>
-import { Vue3Lottie } from 'vue3-lottie';
 import StackratsIconDark from '../../../animations/json/stackrats-icon-dark.json';
 import StackratsIconLight from '../../../animations/json/stackrats-icon-light.json';
-import { useLogoAnimation } from './useLogoAnimation';
+import stillDark from '../../../images/logo-still/icon-dark.svg?url';
+import stillLight from '../../../images/logo-still/icon-light.svg?url';
+import { LottiePlayer, useLogoAnimation } from './useLogoAnimation';
 
 defineProps<{ dark: boolean }>();
-const { player, autoplay, showStillFrame, toggleDirection, handleCompleted } =
-    useLogoAnimation();
+const {
+    mounted,
+    player,
+    autoplay,
+    showStillFrame,
+    toggleDirection,
+    handleCompleted,
+} = useLogoAnimation();
 </script>
 
 <template>
@@ -16,7 +23,8 @@ const { player, autoplay, showStillFrame, toggleDirection, handleCompleted } =
         class="cursor-pointer"
         @click="toggleDirection"
     >
-        <Vue3Lottie
+        <LottiePlayer
+            v-if="mounted"
             ref="player"
             :animation-data="dark ? StackratsIconDark : StackratsIconLight"
             :auto-play="autoplay"
@@ -25,5 +33,9 @@ const { player, autoplay, showStillFrame, toggleDirection, handleCompleted } =
             :loop="1"
             @on-complete="handleCompleted"
         />
+        <template v-else>
+            <img :src="stillLight" alt="" class="logo-still logo-still-light" />
+            <img :src="stillDark" alt="" class="logo-still logo-still-dark" />
+        </template>
     </button>
 </template>

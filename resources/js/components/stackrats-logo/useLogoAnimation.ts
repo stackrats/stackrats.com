@@ -1,9 +1,16 @@
-import { usePreferredReducedMotion } from '@vueuse/core';
-import { computed, ref, watch } from 'vue';
+import { useMounted, usePreferredReducedMotion } from '@vueuse/core';
+import { computed, defineAsyncComponent, ref, watch } from 'vue';
 import type { Vue3Lottie } from 'vue3-lottie';
+
+// Lottie only works in a browser, so it loads once the page is running
+// there. Until then, and without JavaScript, the logo is a still image.
+export const LottiePlayer = defineAsyncComponent(() =>
+    import('vue3-lottie').then((module) => module.Vue3Lottie),
+);
 
 export function useLogoAnimation() {
     const player = ref<InstanceType<typeof Vue3Lottie> | null>(null);
+    const mounted = useMounted();
     const motion = usePreferredReducedMotion();
     const autoplay = computed(() => motion.value !== 'reduce');
     let reversing = false;
@@ -34,6 +41,7 @@ export function useLogoAnimation() {
     watch(autoplay, showStillFrame);
 
     return {
+        mounted,
         player,
         autoplay,
         showStillFrame,
