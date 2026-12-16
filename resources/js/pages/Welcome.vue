@@ -147,7 +147,6 @@ function toggleTheme() {
         <footer class="wrap">
             <div class="details">
                 <strong>{{ company.name }}</strong>
-                <span>New Zealand</span>
                 <span>Company No. {{ company.number }}</span>
                 <span>NZBN {{ company.nzbn }}</span>
             </div>
