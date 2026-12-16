@@ -96,18 +96,22 @@ class DashboardController extends Controller
             ->groupBy('invoice_statuses.name')
             ->pluck('count', 'status');
 
-        // Revenue by Year
+        // Revenue by Year. SQLite, which the tests use, has no YEAR().
+        $year = Invoice::query()->getConnection()->getDriverName() === 'sqlite'
+            ? "strftime('%Y', issue_date)"
+            : 'YEAR(issue_date)';
+
         $revenueByYear = Invoice::where('user_id', $user->id)
             ->whereHas('invoiceStatus', function ($query) {
                 $query->where('name', InvoiceStatuses::PAID->value);
             })
-            ->selectRaw('YEAR(issue_date) as year, sum(amount) as total')
+            ->selectRaw("{$year} as year, sum(amount) as total")
             ->groupBy('year')
             ->orderBy('year', 'desc')
             ->get()
             ->map(function ($item) {
                 return [
-                    'year' => $item->year,
+                    'year' => (int) $item->year,
                     'total' => $item->total / 100,
                 ];
             });
