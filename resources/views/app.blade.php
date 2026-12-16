@@ -30,7 +30,12 @@
             }
         </style>
 
-        <title inertia>{{ config('app.name', 'Laravel') }}</title>
+        @if ($page['component'] === 'Welcome')
+            <title inertia>Website and app development in New Zealand - {{ $page['props']['company']['name'] }}</title>
+            <meta inertia="description" name="description" content="{{ $page['props']['company']['description'] }}">
+        @else
+            <title inertia>{{ config('app.name', 'Laravel') }}</title>
+        @endif
 
         <x-favicon-meta />
 
@@ -41,6 +46,17 @@
         @inertiaHead
     </head>
     <body class="font-sans antialiased">
+        @if ($page['component'] === 'Welcome')
+            @php($company = $page['props']['company'])
+            <noscript>
+                <main class="mx-auto max-w-xl space-y-4 px-6 py-16">
+                    <h1 class="text-3xl font-bold">{{ $company['name'] }}</h1>
+                    <p>{{ $company['description'] }}</p>
+                    <p>Contact Stackrats at <a class="underline" href="mailto:{{ $company['email'] }}">{{ $company['email'] }}</a></p>
+                    <p>Company No. {{ $company['number'] }} · NZBN {{ $company['nzbn'] }}</p>
+                </main>
+            </noscript>
+        @endif
         @inertia
     </body>
 </html>
