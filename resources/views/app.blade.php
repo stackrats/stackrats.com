@@ -45,7 +45,7 @@
         @if ($page['component'] !== 'Welcome')
             <title inertia>{{ config('app.name', 'Laravel') }}</title>
         @elseif (! $serverRendered)
-            <title inertia>Website and app development in New Zealand - {{ $page['props']['company']['name'] }}</title>
+            <title inertia>Website and app development - {{ $page['props']['company']['name'] }}</title>
             <meta inertia="description" name="description" content="{{ $page['props']['company']['description'] }}">
         @endif
     </head>

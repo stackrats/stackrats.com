@@ -32,7 +32,7 @@ function toggleTheme() {
 </script>
 
 <template>
-    <Head title="Website and app development in New Zealand">
+    <Head title="Website and app development">
         <meta
             head-key="description"
             name="description"
