@@ -128,7 +128,7 @@ function toggleTheme() {
 
             <div class="wrap closing">
                 <section id="about">
-                    <h2>About Stackrats</h2>
+                    <h2>About Stack<span class="rats">rats</span></h2>
                     <p>
                         We design, build and maintain websites, web apps and
                         mobile apps, from the first plan through to launch and
@@ -324,6 +324,9 @@ h2 {
 }
 .closing h2 {
     font-size: clamp(25px, 2.7vw, 38px);
+}
+.rats {
+    color: var(--orange);
 }
 #contact a {
     display: inline-flex;
