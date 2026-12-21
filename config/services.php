@@ -35,6 +35,11 @@ return [
         ],
     ],
 
+    // Optional: without a token GitHub allows 60 requests an hour.
+    'github' => [
+        'token' => env('GITHUB_TOKEN'),
+    ],
+
     'pdf_service' => [
         'token' => env('PDF_SERVICE_TOKEN'),
         'url' => env('PDF_SERVICE_URL', 'https://pdf-service.stackrats.dev/generate-pdf'),

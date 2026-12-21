@@ -45,7 +45,7 @@
         @if ($page['component'] !== 'Welcome')
             <title inertia>{{ config('app.name', 'Laravel') }}</title>
         @elseif (! $serverRendered)
-            <title inertia>Website and app development - {{ $page['props']['company']['name'] }}</title>
+            <title inertia>App development - {{ $page['props']['company']['name'] }}</title>
             <meta inertia="description" name="description" content="{{ $page['props']['company']['description'] }}">
         @endif
     </head>
@@ -57,6 +57,11 @@
                     <h1 class="text-3xl font-bold">{{ $company['name'] }}</h1>
                     <p>{{ $company['description'] }}</p>
                     <p>Contact Stackrats at <a class="underline" href="mailto:{{ $company['email'] }}">{{ $company['email'] }}</a></p>
+                    <p>Our open source projects:
+                        @foreach ($page['props']['projects'] as $project)
+                            <a class="underline" href="{{ $project['url'] }}">{{ $project['name'] }}</a>{{ $loop->last ? '' : ',' }}
+                        @endforeach
+                    </p>
                     <p>Company No. {{ $company['number'] }} · NZBN {{ $company['nzbn'] }}</p>
                 </main>
             </noscript>

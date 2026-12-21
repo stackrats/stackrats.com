@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import OpenSource from '@/components/open-source/OpenSource.vue';
+import type { OpenSourceProject } from '@/components/open-source/types';
 import CircuitMaze from '@/components/stackrats-logo/CircuitMaze.vue';
 import StackratsLogo from '@/components/stackrats-logo/StackratsLogo.vue';
 import { useAppearance } from '@/composables/useAppearance';
@@ -18,6 +20,7 @@ defineProps<{
         email: string;
         description: string;
     };
+    projects: OpenSourceProject[];
 }>();
 const { appearance, updateAppearance } = useAppearance();
 const prefersDark = useMediaQuery('(prefers-color-scheme: dark)');
@@ -32,7 +35,7 @@ function toggleTheme() {
 </script>
 
 <template>
-    <Head title="Website and app development">
+    <Head title="App development">
         <meta
             head-key="description"
             name="description"
@@ -43,6 +46,7 @@ function toggleTheme() {
         <header class="wrap">
             <nav aria-label="Main">
                 <a href="#services">Services</a>
+                <a href="#open-source">Open source</a>
                 <a href="#about">About</a>
                 <a href="#contact">Contact</a>
             </nav>
@@ -66,7 +70,7 @@ function toggleTheme() {
                 </div>
                 <div class="wrap">
                     <h1>
-                        We build websites &amp;
+                        We build
                         <span
                             >apps<svg viewBox="0 0 210 22" aria-hidden="true">
                                 <path
@@ -99,9 +103,10 @@ function toggleTheme() {
                             d="M9 12.5h.1M14 12.5h.1M19 12.5h.1M17 24l-5 5 5 4m13-9 5 5-5 4m-9 1 5-11"
                         />
                     </svg>
-                    <h2>Websites</h2>
+                    <h2>Web</h2>
                     <p>
-                        Business websites that load fast and work on any device.
+                        Apps that run in any browser, such as booking systems
+                        and internal tools.
                     </p>
                 </article>
                 <article>
@@ -118,26 +123,47 @@ function toggleTheme() {
                         />
                         <path d="M28 22l3 3 6-6" />
                     </svg>
-                    <h2>Web &amp; mobile apps</h2>
+                    <h2>Mobile</h2>
                     <p>
-                        Custom web and mobile apps, such as booking systems and
-                        internal tools.
+                        Apps for iPhone and Android, from the first build to the
+                        App Store and Google Play.
+                    </p>
+                </article>
+                <article>
+                    <svg
+                        class="service-icon"
+                        viewBox="0 0 48 48"
+                        aria-hidden="true"
+                    >
+                        <rect x="3" y="6" width="42" height="29" rx="4" />
+                        <path d="M24 35v7m-8 0h16" />
+                        <path
+                            fill="var(--orange)"
+                            d="M11 12h13q3 0 3 3v11q0 3-3 3H11q-3 0-3-3V15q0-3 3-3Z"
+                        />
+                        <path d="M8 17.5h19M33 14h6m-6 6h6m-6 6h3" />
+                    </svg>
+                    <h2>Desktop</h2>
+                    <p>
+                        Apps for Linux, macOS and Windows, like Mast and
+                        buildbridge below.
                     </p>
                 </article>
             </section>
+
+            <OpenSource :projects="projects" />
 
             <div class="wrap closing">
                 <section id="about">
                     <h2>About Stack<span class="rats">rats</span></h2>
                     <p>
-                        We design, build and maintain websites, web apps and
-                        mobile apps, from the first plan through to launch and
-                        support.
+                        I'm Matt, the developer behind Stackrats. I design,
+                        build and maintain web, mobile and desktop apps, from
+                        the first plan through to launch and support.
                     </p>
                 </section>
                 <section id="contact">
-                    <h2>Contact us</h2>
-                    <p>Email us about your project.</p>
+                    <h2>Contact me</h2>
                     <a :href="`mailto:${company.email}`"
                         >{{ company.email }} <ArrowUpRight :size="25"
                     /></a>
@@ -173,6 +199,7 @@ function toggleTheme() {
     color: var(--ink);
     background: var(--paper);
     min-height: 100vh;
+    overflow-x: clip;
 }
 :global(.dark .studio) {
     --paper: #18191b;
@@ -321,6 +348,10 @@ h2 {
     grid-template-columns: 1fr 1fr;
     gap: 10%;
 }
+#services {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6%;
+}
 .closing h2 {
     font-size: clamp(25px, 2.7vw, 38px);
 }
@@ -331,7 +362,8 @@ h2 {
     display: inline-flex;
     align-items: center;
     gap: 0.3em;
-    margin-top: 0.65em;
+    /* Its larger text sits on the line of About's first line of text. */
+    margin-top: -0.34em;
     font-size: clamp(20px, 2vw, 27px);
     font-weight: 650;
     letter-spacing: -0.04em;

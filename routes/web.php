@@ -7,15 +7,15 @@ use App\Http\Controllers\Api\WiseWebhookController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\WelcomeController;
 use App\Models\Invoice;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Route;
 
-$welcome = ['canRegister' => false, 'company' => config('company')];
-Route::inertia('/', 'Welcome', $welcome)->name('home');
+Route::get('/', WelcomeController::class)->name('home');
 
 // Temporarily disable fortify registration routes while keeping the feature enabled
-Route::inertia('register', 'Welcome', $welcome)->name('register');
+Route::get('register', WelcomeController::class)->name('register');
 Route::post('register', function () {
     return redirect()->route('home');
 })->name('register.store');

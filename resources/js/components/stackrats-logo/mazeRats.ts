@@ -110,25 +110,25 @@ export function moveRat(
         spot,
         1 - Math.exp(-seconds * SMOOTHING),
     );
+    growTail(rat.trail, rat.position);
+}
 
-    const [, last] = rat.trail;
-    if (!last || distance(last, rat.position) >= 2) {
-        rat.trail.unshift([...rat.position]);
+// Adds the rat's latest position to its trail, newest first, keeping the
+// tail at a fixed length by cutting the oldest piece to fit.
+export function growTail(trail: Point[], position: Point) {
+    const [, last] = trail;
+    if (!last || distance(last, position) >= 2) {
+        trail.unshift([...position]);
     } else {
-        rat.trail[0] = [...rat.position];
+        trail[0] = [...position];
     }
 
-    // Keep the tail at a fixed length, cutting the oldest piece to fit.
     let kept = 0;
-    for (let i = 1; i < rat.trail.length; i++) {
-        const piece = distance(rat.trail[i - 1], rat.trail[i]);
+    for (let i = 1; i < trail.length; i++) {
+        const piece = distance(trail[i - 1], trail[i]);
         if (kept + piece >= TAIL) {
-            rat.trail[i] = between(
-                rat.trail[i - 1],
-                rat.trail[i],
-                (TAIL - kept) / piece,
-            );
-            rat.trail.length = i + 1;
+            trail[i] = between(trail[i - 1], trail[i], (TAIL - kept) / piece);
+            trail.length = i + 1;
             break;
         }
         kept += piece;
